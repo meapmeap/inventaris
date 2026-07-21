@@ -1,9 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router";
-import routes from '../domains/routes.js'
+import routes from '../domains/routes';
+//console.log(routes);
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes: routes
 })
 
 export default router

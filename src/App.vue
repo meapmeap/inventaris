@@ -1,13 +1,12 @@
 <script setup>
-  //import { ref, computed } from 'vue'
-  //import overview from './domains/groceries/pages/overview.vue';
   import { RouterView } from 'vue-router';
 </script>
 
 <template>
   <nav>
-    <RouterLink to="/">home</RouterLink><br>
-    <RouterLink to="/something">to something</RouterLink><br>
+    <RouterLink to="/">Home</RouterLink><br>
+    <RouterLink to="/create">Voeg toe</RouterLink><br>
+    <RouterLink to="/order">Bestel</RouterLink><br>
   </nav>
   <RouterView />
 </template>
