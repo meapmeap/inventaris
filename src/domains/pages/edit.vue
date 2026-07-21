@@ -5,7 +5,6 @@
 
     const route = useRoute()
     const router = useRouter()
-
     const product = getProductById(route.params.id)
 
     const editProduct = product => {
