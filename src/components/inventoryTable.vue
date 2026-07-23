@@ -1,11 +1,11 @@
-<script setup>
-    import { getInventory } from '../domains/store';
+<script setup lang="ts">
+    import { getInventory } from '../domains/store.ts';
     import { useRouter } from 'vue-router';
 
     const router = useRouter()
     const inventory = getInventory
 
-    const editCurrent = (id) => {router.push(`/edit/${id}`)}
+    const editCurrent = (id: number): void => {router.push(`/edit/${id}`)}
 </script>
 
 <template>

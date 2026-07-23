@@ -1,5 +1,5 @@
 <script setup>
-    import { calcOrder } from '../store.js'
+    import { calcOrder } from '../store'
 
     const order = calcOrder
 </script>

@@ -1,5 +1,5 @@
 <script setup>
-    import { getInventory } from '../store';
+    import { getInventory } from '../store.ts';
     import InventoryTable from '../../components/inventoryTable.vue'
 </script>
 
