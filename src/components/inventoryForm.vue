@@ -1,21 +1,27 @@
 <script setup lang="ts">
     import { ref } from 'vue';
     import { useRouter } from 'vue-router';
-    import type { Product } from '../domains/store.ts'
+    import type { PreIdProduct, Product } from '../domains/store.ts'
 
     const props = defineProps<{product?: Product}>()
     const router = useRouter()
-    const emit = defineEmits<{(emitEvent: 'savedProduct', product: Product): void}>()
+    const emit = defineEmits<{
+        (event: 'createProduct', product: PreIdProduct): void
+        (event: 'editProduct', product: Product): void
+    }>()
     
-    const tempProduct = ref<Product>({
-        id: props.product?.id ?? 0,
+    const tempProduct = ref<PreIdProduct>({
         name: props.product?.name ?? '',
         actualAmount: props.product?.actualAmount ?? 0,
         minimumAmount: props.product?.minimumAmount ?? 0
     })
 
     const saveProduct = (): void =>{
-        emit('savedProduct', { ...tempProduct.value })
+        if(props.product){
+            emit('editProduct', {id: props.product!.id, ...tempProduct.value})
+        } else{
+            emit('createProduct', {...tempProduct.value})
+        }
     }
 
     const cancelEdit = (): void =>{

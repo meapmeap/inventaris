@@ -15,5 +15,5 @@
 </script>
 
 <template>
-    <inventoryForm :product="product" @savedProduct="editProduct" />
+    <inventoryForm :product="product" @editProduct="editProduct" />
 </template>

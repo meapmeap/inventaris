@@ -1,6 +1,13 @@
 import { ref, computed } from "vue";
 import type { ComputedRef } from "vue";
 
+export interface PreIdProduct {
+    id?: number,
+    name: string,
+    actualAmount: number,
+    minimumAmount: number
+}
+
 export interface Product  {
     id: number,
     name: string,
@@ -26,7 +33,7 @@ export const getProductById = (id: number): ComputedRef<Product | undefined> => 
     )
 }
 
-export const addToInventory = (product: Product): void => {
+export const addToInventory = (product: PreIdProduct): void => {
     const tempID = Math.max(...inventory.value.map(product => product.id), -1) + 1;
     inventory.value.push({...product, id: tempID});
 }
